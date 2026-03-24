@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abubakker Bakthathi — Founder · AI Consultant · Digital Transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<style>
+/* ═══════════ LIGHT (DEFAULT) ═══════════ */
+[data-theme="light"]{
+  --bg:#f8f5ff;
+  --bg2:#f0e9ff;
+  --bg3:#e8dcff;
+  --bg4:#fff;
+  --text:#150028;
+  --text-muted:rgba(21,0,40,0.62);
+  --text-dim:rgba(21,0,40,0.38);
+  --purple:#6d28d9;
+  --purple-bright:#7c3aed;
+  --purple-vivid:#8b5cf6;
+  --purple-glow:rgba(109,40,217,0.18);
+  --purple-border:rgba(109,40,217,0.22);
+  --purple-light:rgba(109,40,217,0.08);
+  --accent:#7c3aed;
+  --accent2:#a855f7;
+  --border:rgba(109,40,217,0.15);
+  --border-soft:rgba(109,40,217,0.08);
+  --card-bg:#ffffff;
+  --card-shadow:0 4px 24px rgba(109,40,217,0.08);
+  --nav-bg:rgba(248,245,255,0.95);
+  --shadow:0 20px 60px rgba(109,40,217,0.12);
+  --overlay-grad:linear-gradient(to top,rgba(21,0,40,0.82),transparent);
+  --ticker-bg:linear-gradient(135deg,#5b21b6,#7c3aed,#a855f7);
+  --grid-line:rgba(109,40,217,0.06);
+}
+/* ═══════════ DARK ═══════════ */
+[data-theme="dark"]{
+  --bg:#07050f;
+  --bg2:#0d0a1a;
+  --bg3:#110e1f;
+  --bg4:#0a0817;
+  --text:#ede9ff;
+  --text-muted:rgba(237,233,255,0.58);
+  --text-dim:rgba(237,233,255,0.3);
+  --purple:#8b5cf6;
+  --purple-bright:#a855f7;
+  --purple-vivid:#c084fc;
+  --purple-glow:rgba(139,92,246,0.28);
+  --purple-border:rgba(139,92,246,0.32);
+  --purple-light:rgba(139,92,246,0.12);
+  --accent:#c084fc;
+  --accent2:#e879f9;
+  --border:rgba(139,92,246,0.2);
+  --border-soft:rgba(255,255,255,0.05);
+  --card-bg:rgba(255,255,255,0.03);
+  --card-shadow:0 4px 24px rgba(0,0,0,0.4);
+  --nav-bg:rgba(7,5,15,0.95);
+  --shadow:0 20px 60px rgba(139,92,246,0.2);
+  --overlay-grad:linear-gradient(to top,rgba(7,5,15,0.92),transparent);
+  --ticker-bg:linear-gradient(135deg,#3b0764,#6d28d9,#8b5cf6);
+  --grid-line:rgba(139,92,246,0.05);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+  transition:background .4s ease,color .4s ease;
+}
+@media(max-width:768px){body{cursor:auto}}
+
+/* ═══ CURSOR (desktop only) ═══ */
+.cursor,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border-radius:50%}
+.cursor{width:8px;height:8px;background:var(--purple-bright);transition:width .2s,height .2s,background .2s}
+.cursor-ring{width:32px;height:32px;border:1.5px solid rgba(139,92,246,.5);z-index:9998;transition:width .3s,height .3s}
+.cursor.hov{width:14px;height:14px;background:var(--accent2)}
+.cursor-ring.hov{width:48px;height:48px;border-color:var(--accent)}
+@media(max-width:768px){.cursor,.cursor-ring{display:none}}
+
+/* ═══ NAV ═══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 48px;height:68px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border-soft);
+  transition:background .4s,border-color .4s;
+}
+.nav-logo{
+  font-family:'Space Mono',monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--purple-bright);
+  display:flex;align-items:center;gap:9px;
+  text-decoration:none;
+}
+.nav-dot{width:8px;height:8px;background:var(--purple-bright);border-radius:50%;box-shadow:0 0 10px var(--purple-bright);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .3s;padding:4px 0;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--purple-bright);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:hover{color:var(--purple-bright)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+.nav-right{display:flex;align-items:center;gap:12px}
+.theme-wrap{display:flex;align-items:center;gap:8px}
+.theme-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap}
+.theme-btn{
+  width:48px;height:26px;
+  background:var(--purple-light);border:1px solid var(--purple-border);
+  border-radius:100px;position:relative;cursor:pointer;
+  transition:background .3s;flex-shrink:0;
+}
+.theme-btn::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:18px;height:18px;background:var(--purple-bright);border-radius:50%;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 8px var(--purple-glow);
+}
+[data-theme="dark"] .theme-btn::after{transform:translateX(22px)}
+.nav-cta{
+  padding:8px 18px;
+  background:linear-gradient(135deg,var(--purple),var(--purple-bright));
+  color:#fff;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;border-radius:6px;
+  box-shadow:0 4px 16px var(--purple-glow);
+  transition:all .3s;white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px var(--purple-glow)}
+
+/* Mobile hamburger */
+.mobile-controls{display:none;align-items:center;gap:10px}
+.hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;z-index:210}
+.hamburger span{display:block;width:22px;height:2px;background:var(--purple-bright);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Mobile nav drawer */
+.mobile-nav{
+  position:fixed;top:0;left:0;right:0;bottom:0;z-index:190;
+  background:var(--nav-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  transform:translateX(100%);transition:transform .4s cubic-bezier(.77,0,.18,1);
+}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--text);text-decoration:none;transition:color .3s}
+.mobile-nav a:hover{color:var(--purple-bright)}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;padding-top:68px;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+[data-theme="light"] .hero-bg{
+  background:
+    radial-gradient(ellipse 55% 65% at 75% 35%,rgba(109,40,217,.12) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 40% at 15% 85%,rgba(139,92,246,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%,rgba(168,85,247,.06) 0%,transparent 60%),
+    var(--bg);
+}
+[data-theme="dark"] .hero-bg{
+  background:
+    radial-gradient(ellipse 55% 65% at 75% 35%,rgba(139,92,246,.2) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 40% at 15% 85%,rgba(168,85,247,.1) 0%,transparent 60%),
+    var(--bg);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridDrift 30s linear infinite;
+}
+@keyframes gridDrift{from{transform:translate(0,0)}to{transform:translate(60px,60px)}}
+
+/* floating orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite}
+.orb1{width:300px;height:300px;background:rgba(139,92,246,.12);top:10%;right:5%;animation-delay:0s}
+.orb2{width:200px;height:200px;background:rgba(168,85,247,.08);bottom:20%;left:30%;animation-delay:-3s}
+.orb3{width:150px;height:150px;background:rgba(232,121,249,.07);top:60%;right:20%;animation-delay:-5s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+.hero-left{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:56px 52px 72px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--purple-bright);margin-bottom:24px;
+  opacity:0;animation:fadeUp .7s .15s forwards;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--purple-bright)}
+.hero-eyebrow-dot{width:5px;height:5px;background:var(--accent2);border-radius:50%;animation:pulse 1.5s infinite}
+
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(46px,7vw,92px);font-weight:300;line-height:.92;letter-spacing:-.02em;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+}
+.hero-name span{display:block}
+.hero-name em{font-style:italic;color:var(--accent);display:block;animation:shimmer 4s ease-in-out infinite}
+@keyframes shimmer{0%,100%{color:var(--accent)}50%{color:var(--accent2)}}
+
+.hero-roles{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 36px;opacity:0;animation:fadeUp .7s .5s forwards}
+.role-pill{
+  padding:6px 14px;border:1px solid var(--purple-border);border-radius:100px;
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--text-muted);background:var(--purple-light);
+  cursor:pointer;transition:all .3s;
+}
+.role-pill:hover,.role-pill.active{border-color:var(--purple-bright);color:#fff;background:var(--purple);box-shadow:0 4px 16px var(--purple-glow)}
+
+.hero-desc{font-size:15.5px;line-height:1.82;color:var(--text-muted);max-width:470px;margin-bottom:36px;opacity:0;animation:fadeUp .7s .65s forwards}
+
+/* CTA group */
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;opacity:0;animation:fadeUp .7s .8s forwards}
+.cta-group{display:flex;gap:10px;flex-wrap:wrap}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;border-radius:8px;
+  box-shadow:0 6px 20px rgba(37,211,102,.3);
+  transition:all .3s;white-space:nowrap;
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.4)}
+.btn-wa svg{width:18px;height:18px;flex-shrink:0}
+.btn-email{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;
+  background:linear-gradient(135deg,var(--purple),var(--purple-bright));
+  color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;border-radius:8px;
+  box-shadow:0 6px 20px var(--purple-glow);
+  transition:all .3s;white-space:nowrap;
+}
+.btn-email:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--purple-glow)}
+.btn-email .material-icons-round,.btn-wa .material-icons-round{font-size:17px}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-muted);text-decoration:none;transition:color .3s;padding:13px 4px;
+}
+.btn-ghost:hover{color:var(--purple-bright)}
+.btn-ghost::after{content:'→';font-size:16px;transition:transform .3s}
+.btn-ghost:hover::after{transform:translateX(4px)}
+
+.hero-stats{
+  display:flex;gap:32px;margin-top:44px;padding-top:32px;
+  border-top:1px solid var(--border);
+  opacity:0;animation:fadeUp .7s 1s forwards;
+  flex-wrap:wrap;
+}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--purple-bright);line-height:1;counter-reset:none}
+.stat-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-top:4px}
+
+/* HERO RIGHT */
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:56px 52px 72px 12px}
+.photo-wrap{position:relative;width:340px;max-width:100%;opacity:0;animation:fadeInScale .9s .5s forwards}
+@keyframes fadeInScale{from{opacity:0;transform:scale(.96) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.photo-wrap::before{
+  content:'';position:absolute;top:-18px;right:-18px;
+  width:100%;height:100%;border:1px solid var(--purple-border);border-radius:16px;z-index:0;
+  animation:borderPulse 3s ease-in-out infinite;
+}
+@keyframes borderPulse{0%,100%{border-color:var(--purple-border)}50%{border-color:var(--purple-bright)}}
+.photo-wrap img{width:100%;display:block;border-radius:14px;position:relative;z-index:1;box-shadow:var(--shadow);filter:saturate(.92)}
+.photo-badge{
+  position:absolute;bottom:-18px;left:-18px;z-index:2;
+  background:linear-gradient(135deg,var(--purple),var(--purple-bright));
+  padding:13px 18px;border-radius:10px;box-shadow:0 8px 24px var(--purple-glow);
+  animation:badgeBounce 3s ease-in-out infinite;
+}
+@keyframes badgeBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.photo-badge-text{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#fff}
+.photo-float{
+  position:absolute;top:-12px;right:-12px;z-index:2;
+  background:var(--card-bg);border:1px solid var(--purple-border);
+  border-radius:50%;width:66px;height:66px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  backdrop-filter:blur(12px);
+  animation:floatBob 4s ease-in-out infinite;
+}
+@keyframes floatBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+.photo-float .emoji{font-size:22px}
+.photo-float small{font-size:7px;letter-spacing:.1em;color:var(--text-dim);text-transform:uppercase}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ TICKER ═══ */
+.ticker{padding:16px 0;background:var(--ticker-bg);overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2}
+.ticker::before{left:0;background:linear-gradient(to right,rgba(0,0,0,.2),transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,rgba(0,0,0,.2),transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker 26s linear infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-track:hover{animation-play-state:paused}
+.tick-item{display:flex;align-items:center;gap:10px;padding:0 40px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.12)}
+.tick-item .material-icons-round{font-size:17px;color:rgba(255,255,255,.65)}
+.tick-num{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:300;color:#fff;line-height:1}
+.tick-txt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+
+/* ═══ SECTIONS SHARED ═══ */
+.section-inner{max-width:1160px;margin:0 auto;padding:0 48px}
+.sec-label{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--purple-bright);display:flex;align-items:center;gap:12px;margin-bottom:16px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.5vw,56px);font-weight:300;line-height:1.06;margin-bottom:14px;color:var(--text)}
+.sec-title em{font-style:italic;color:var(--accent)}
+
+/* ═══ SERVICES ═══ */
+.services{padding:100px 0;background:var(--bg)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);margin-top:52px;border-radius:14px;overflow:hidden}
+.svc-card{padding:40px 32px;background:var(--card-bg);border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .4s,transform .3s;cursor:default}
+.svc-card:nth-child(3n){border-right:none}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--purple-bright));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.svc-card:hover{background:var(--surface-hover);transform:translateY(-2px)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--purple-bright);opacity:.5;margin-bottom:18px}
+.svc-icon{width:44px;height:44px;border-radius:11px;background:var(--purple-light);border:1px solid var(--purple-border);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:transform .3s}
+.svc-card:hover .svc-icon{transform:scale(1.1) rotate(-5deg)}
+.svc-icon .material-icons-round{font-size:22px;color:var(--purple-bright)}
+.svc-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;line-height:1.2;margin-bottom:11px;color:var(--text)}
+.svc-desc{font-size:13px;line-height:1.74;color:var(--text-muted)}
+
+/* ═══ ENTREPRENEUR ═══ */
+.entrepreneur{padding:100px 0;background:var(--bg2)}
+.ent-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:52px}
+.ent-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ent-photo-main{grid-column:1/-1;border-radius:14px;overflow:hidden;border:1px solid var(--purple-border);position:relative;box-shadow:var(--shadow)}
+.ent-photo-main img{width:100%;display:block;height:268px;object-fit:cover;object-position:center top;transition:transform .6s}
+.ent-photo-main:hover img{transform:scale(1.04)}
+.photo-overlay{position:absolute;bottom:0;left:0;right:0;padding:18px 22px;background:var(--overlay-grad)}
+.overlay-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#c084fc}
+.ent-photo-sub{border-radius:12px;overflow:hidden;border:1px solid var(--purple-border);box-shadow:var(--shadow)}
+.ent-photo-sub img{width:100%;display:block;height:154px;object-fit:cover;object-position:center;transition:transform .5s}
+.ent-photo-sub:hover img{transform:scale(1.06)}
+.ent-brand-card{border-radius:12px;border:1px solid var(--purple-border);background:linear-gradient(135deg,var(--purple-light),rgba(168,85,247,.06));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;height:154px}
+
+.founder-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:linear-gradient(135deg,var(--purple),var(--purple-bright));border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:24px;box-shadow:0 4px 16px var(--purple-glow)}
+.founder-badge .material-icons-round{font-size:14px}
+.ent-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,42px);font-weight:300;line-height:1.15;margin-bottom:18px;color:var(--text)}
+.ent-title em{font-style:italic;color:var(--accent)}
+.ent-desc{font-size:15px;line-height:1.82;color:var(--text-muted);margin-bottom:28px}
+.ent-pillars{display:flex;flex-direction:column;gap:12px}
+.ent-pillar{display:flex;gap:13px;align-items:flex-start;padding:15px 18px;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;transition:all .3s;box-shadow:var(--card-shadow)}
+.ent-pillar:hover{border-color:var(--purple-border);transform:translateX(4px)}
+.ent-pillar .material-icons-round{font-size:19px;color:var(--purple-bright);flex-shrink:0;margin-top:1px}
+.ent-pillar-title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.ent-pillar-desc{font-size:12px;color:var(--text-muted);line-height:1.55}
+
+/* ═══ EXPERIENCE ═══ */
+.experience{padding:100px 0;background:var(--bg)}
+.exp-top{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:end;margin-bottom:64px}
+.funny-box{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:28px 30px;position:relative;box-shadow:var(--card-shadow);overflow:visible}
+.funny-emoji{position:absolute;top:-18px;left:24px;font-size:28px;line-height:1;background:var(--bg2);padding:0 6px;border-radius:4px}
+.funny-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;color:var(--text);line-height:1.45;margin-bottom:10px}
+.funny-sub{font-size:11.5px;color:var(--text-dim);letter-spacing:.04em}
+
+.timeline{position:relative}
+.tl-line{position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--purple-bright) 0%,transparent 100%)}
+.tl-item{display:grid;grid-template-columns:165px 1fr;gap:32px;padding:0 0 44px 32px;position:relative}
+.tl-dot{position:absolute;left:-5px;top:7px;width:11px;height:11px;background:var(--purple-bright);border-radius:50%;box-shadow:0 0 0 4px var(--purple-light);transition:transform .3s}
+.tl-item:hover .tl-dot{transform:scale(1.4)}
+.tl-date{font-family:'Space Mono',monospace;font-size:10px;color:var(--purple-bright);opacity:.72;letter-spacing:.06em;padding-top:4px;line-height:1.6}
+.tl-role{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:4px;color:var(--text)}
+.tl-co{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:13px}
+.tl-co .material-icons-round{font-size:13px}
+.tl-pts{list-style:none;display:flex;flex-direction:column;gap:5px}
+.tl-pts li{font-size:13px;line-height:1.65;color:var(--text-muted);padding-left:16px;position:relative}
+.tl-pts li::before{content:'—';position:absolute;left:0;color:var(--purple-bright);opacity:.4;font-size:11px}
+
+/* ═══ BRANDS ═══ */
+.brands{padding:72px 0;background:var(--bg3)}
+.brands-title{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,38px);font-weight:300;text-align:center;margin-bottom:44px;color:var(--text)}
+.brands-title em{font-style:italic;color:var(--accent)}
+.brands-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.brand-chip{display:flex;align-items:center;gap:9px;padding:10px 18px;background:var(--card-bg);border:1px solid var(--border);border-radius:100px;transition:all .3s;box-shadow:var(--card-shadow)}
+.brand-chip:hover{border-color:var(--purple-border);transform:translateY(-3px);box-shadow:var(--shadow)}
+.brand-chip .material-icons-round{font-size:16px;color:var(--purple-bright)}
+.brand-chip-name{font-size:13px;color:var(--text-muted);font-weight:500}
+.brand-chip-count{font-family:'Space Mono',monospace;font-size:9px;color:var(--purple-bright);background:var(--purple-light);padding:2px 8px;border-radius:100px}
+
+/* ═══ SKILLS ═══ */
+.skills-sec{padding:100px 0;background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:52px}
+.skill-grp-title{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px}
+.skill-grp-title .material-icons-round{font-size:13px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.skill-tag{padding:5px 11px;font-size:11.5px;color:var(--text-muted);border:1px solid var(--border);border-radius:5px;background:var(--card-bg);transition:all .3s;cursor:default}
+.skill-tag:hover{background:var(--purple-light);border-color:var(--purple-border);color:var(--purple-bright);transform:translateY(-1px)}
+
+/* ═══ SPEAKING ═══ */
+.speaking{padding:100px 0;background:var(--bg2)}
+.speaking-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:52px}
+.speak-card{background:linear-gradient(135deg,rgba(109,40,217,.1),rgba(168,85,247,.06));border:1px solid var(--purple-border);border-radius:18px;padding:44px;position:relative;overflow:hidden}
+[data-theme="dark"] .speak-card{background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(168,85,247,.08))}
+.speak-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:200px;font-weight:300;color:var(--purple-light);position:absolute;top:-36px;left:8px;line-height:1;pointer-events:none}
+.speak-q{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;line-height:1.55;color:var(--text);position:relative;z-index:1;margin-bottom:24px}
+.speak-topics{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.speak-topic{padding:5px 13px;background:var(--purple-light);border:1px solid var(--purple-border);border-radius:100px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple-bright)}
+.speak-stats-row{display:flex;gap:24px}
+.speak-snum{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--purple-bright);line-height:1}
+.speak-slabel{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+
+.speak-list{display:flex;flex-direction:column;gap:14px}
+.speak-item{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;transition:all .3s;box-shadow:var(--card-shadow)}
+.speak-item:hover{border-color:var(--purple-border);transform:translateX(4px)}
+.speak-item .material-icons-round{font-size:19px;color:var(--purple-bright);flex-shrink:0;margin-top:2px}
+.speak-item-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.speak-item-desc{font-size:12px;color:var(--text-muted);line-height:1.55}
+
+/* ═══ CONTACT ═══ */
+.contact{padding:100px 0;background:var(--bg);position:relative;overflow:hidden}
+.contact-orb{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(80px);top:-200px;right:-200px;background:radial-gradient(ellipse,var(--purple-glow),transparent 70%);pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;position:relative;z-index:1}
+.contact-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.8vw,48px);font-weight:300;line-height:1.15;margin-bottom:20px;color:var(--text)}
+.contact-tagline em{font-style:italic;color:var(--accent)}
+.contact-sub{font-size:15px;line-height:1.8;color:var(--text-muted);margin-bottom:36px}
+.contact-items{display:flex;flex-direction:column;gap:12px}
+.c-item{display:flex;gap:13px;align-items:center;padding:15px 18px;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;transition:all .3s;box-shadow:var(--card-shadow);text-decoration:none;color:inherit}
+.c-item:hover{border-color:var(--purple-border);transform:translateX(4px)}
+.c-icon{width:38px;height:38px;border-radius:9px;background:var(--purple-light);border:1px solid var(--purple-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s}
+.c-item:hover .c-icon{transform:scale(1.1)}
+.c-icon .material-icons-round{font-size:17px;color:var(--purple-bright)}
+.c-lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:2px}
+.c-val{font-size:13.5px;color:var(--text)}
+
+/* FORM */
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--purple-bright)}
+.fi,.fta{
+  background:var(--card-bg);border:1px solid var(--border);
+  color:var(--text);padding:13px 15px;
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  outline:none;border-radius:8px;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+  resize:none;-webkit-appearance:none;
+}
+.fi::placeholder,.fta::placeholder{color:var(--text-dim)}
+.fi:focus,.fta:focus{border-color:var(--purple);background:var(--purple-light);box-shadow:0 0 0 3px var(--purple-glow)}
+.fta{height:110px}
+.form-cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.f-submit{
+  padding:13px 28px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--purple),var(--purple-bright));
+  color:#fff;border:none;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;border-radius:8px;
+  box-shadow:0 6px 20px var(--purple-glow);transition:all .3s;
+}
+.f-submit:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--purple-glow)}
+.f-submit:active{transform:translateY(0)}
+.f-wa{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:13px 20px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;border-radius:8px;
+  box-shadow:0 6px 20px rgba(37,211,102,.28);transition:all .3s;
+}
+.f-wa:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,211,102,.4)}
+.f-wa .material-icons-round{font-size:16px}
+.form-note{font-size:11px;color:var(--text-dim);margin-top:4px}
+
+/* Success toast */
+.toast{
+  position:fixed;bottom:32px;right:32px;z-index:999;
+  background:linear-gradient(135deg,var(--purple),var(--purple-bright));
+  color:#fff;padding:16px 24px;border-radius:12px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 12px 40px var(--purple-glow);
+  transform:translateY(100px);opacity:0;
+  transition:all .5s cubic-bezier(.34,1.56,.64,1);
+  font-size:14px;font-weight:500;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast .material-icons-round{font-size:20px}
+
+/* ═══ FOOTER ═══ */
+footer{padding:32px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--accent)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--purple-bright)}
+.footer-copy{font-size:12px;color:var(--text-dim)}
+
+/* ═══ REVEAL ANIMATION ═══ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ═══════════════ MOBILE RESPONSIVE ═══════════════ */
+@media(max-width:1024px){
+  .nav-links{gap:18px}
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:52px 40px 64px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .svc-card:nth-child(3n){border-right:1px solid var(--border)}
+  .svc-card:nth-child(2n){border-right:none}
+  .ent-grid{grid-template-columns:1fr;gap:40px}
+  .speaking-inner{grid-template-columns:1fr;gap:40px}
+  .contact-grid{grid-template-columns:1fr;gap:48px}
+  .skills-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .exp-top{grid-template-columns:1fr;gap:32px}
+}
+
+@media(max-width:768px){
+  nav{padding:0 20px;height:62px}
+  .nav-links{display:none}
+  .theme-wrap{display:none}
+  .nav-cta{display:none}
+  .hamburger{display:flex}
+  .mobile-controls{display:flex}
+
+  .hero-left{padding:44px 20px 56px}
+  .hero-name{font-size:clamp(44px,12vw,72px)}
+  .hero-stats{gap:20px}
+  .cta-group{flex-direction:column;width:100%}
+  .btn-wa,.btn-email{justify-content:center;width:100%;text-align:center}
+  .btn-ghost{justify-content:center}
+
+  .section-inner{padding:0 20px}
+  .services{padding:72px 0}
+  .services-grid{grid-template-columns:1fr;border:none;gap:12px}
+  .svc-card{border-right:none!important;border:1px solid var(--border);border-radius:12px}
+  .svc-card:nth-child(3n){border-right:none}
+
+  .entrepreneur{padding:72px 0}
+  .ent-photos{grid-template-columns:1fr}
+  .ent-photo-main{grid-column:1}
+  .ent-brand-card{height:120px}
+
+  .experience{padding:72px 0}
+  .tl-item{grid-template-columns:1fr;gap:6px;padding:0 0 36px 28px}
+  .tl-date{font-size:9px}
+
+  .brands{padding:56px 0}
+  .brands-grid{gap:8px}
+  .brand-chip{padding:8px 14px}
+  .brand-chip-name{font-size:12px}
+
+  .skills-sec{padding:72px 0}
+  .skills-grid{grid-template-columns:1fr}
+
+  .speaking{padding:72px 0}
+  .speaking-inner{grid-template-columns:1fr}
+
+  .contact{padding:72px 0}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .form-row{grid-template-columns:1fr}
+  .form-cta-row{flex-direction:column;align-items:stretch}
+  .f-submit,.f-wa{justify-content:center;text-align:center}
+
+  footer{flex-direction:column;gap:16px;padding:28px 20px;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:16px}
+
+  .toast{left:16px;right:16px;bottom:20px}
+}
+
+@media(max-width:480px){
+  .hero-name{font-size:clamp(38px,11vw,60px)}
+  .role-pill{font-size:10px;padding:5px 12px}
+  .ticker-track .tick-item:nth-child(n+7){display:none} /* trim on tiny screens */
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="material-icons-round">check_circle</span>
+  Message sent! I'll get back to you soon.
+</div>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#entrepreneur" onclick="closeMobileNav()">Founder</a>
+  <a href="#experience" onclick="closeMobileNav()">Journey</a>
+  <a href="#speaking" onclick="closeMobileNav()">Speaking</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#about" class="nav-logo"><div class="nav-dot"></div>Abubakker</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#entrepreneur">Founder</a></li>
+    <li><a href="#experience">Journey</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-wrap">
+      <span class="theme-lbl" id="themeLbl">Light Mode</span>
+      <div class="theme-btn" id="themeTgl"></div>
+    </div>
+    <a href="#contact" class="nav-cta">Let's Connect</a>
+  </div>
+  <div class="mobile-controls">
+    <div class="theme-btn mobile-theme-btn" id="mobileTgl" title="Toggle theme"></div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="about">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      Colombo, Sri Lanka · Available Globally
+    </div>
+    <h1 class="hero-name">
+      <span>Abubakker</span>
+      <em>Bakthathi</em>
+    </h1>
+    <div class="hero-roles">
+      <span class="role-pill active">Entrepreneur</span>
+      <span class="role-pill">Head of Growth</span>
+      <span class="role-pill">AI Consultant</span>
+      <span class="role-pill">Digital Transformation</span>
+      <span class="role-pill">Brand Strategist</span>
+      <span class="role-pill">Software Engineer</span>
+    </div>
+    <p class="hero-desc">I lead AI-driven digital transformation at the intersection of strategy, technology, and brand. Founder of Paralox Media — building intelligent systems and impactful campaigns that accelerate business growth for global clients.</p>
+    <div class="hero-cta">
+      <div class="cta-group">
+        <a href="https://wa.me/94775691090?text=Hi%20Abubakker!%20I%20found%20your%20portfolio%20and%20would%20love%20to%20work%20together." class="btn-wa" target="_blank" rel="noopener">
+          <!-- WhatsApp SVG -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Me
+        </a>
+<a href="mailto:abubakkerbagdad98@gmail.com" class="btn-email">          <span class="material-icons-round">mail</span>
+          Email Me
+        </a>
+      </div>
+      <a href="#experience" class="btn-ghost">View Journey</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">6+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">55+</div><div class="stat-label">Clients Trusted</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Countries Served</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-wrap">
+      <img src="Images/Paralox DP (6).png" alt="Abubakker Bakthathi"/>
+      <div class="photo-badge"><div class="photo-badge-text">Founder · Paralox Media Pvt Ltd</div></div>
+      <div class="photo-float"><span class="emoji">🚀</span><small>Builder</small></div>
+    </div>
+  </div>
+</section>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="tick-item"><span class="material-icons-round">trending_up</span><div><div class="tick-num">12×</div><div class="tick-txt">Client Portfolio Growth</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">bar_chart</span><div><div class="tick-num">412%</div><div class="tick-txt">Marketing ROI</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">rocket_launch</span><div><div class="tick-num">2,430%</div><div class="tick-txt">Startup Growth</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">groups</span><div><div class="tick-num">55+</div><div class="tick-txt">Brands Empowered</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">smart_toy</span><div><div class="tick-num">20+</div><div class="tick-txt">AI Sessions Delivered</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">public</span><div><div class="tick-num">3</div><div class="tick-txt">Countries Served</div></div></div>
+    <!-- duplicate -->
+    <div class="tick-item"><span class="material-icons-round">trending_up</span><div><div class="tick-num">12×</div><div class="tick-txt">Client Portfolio Growth</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">bar_chart</span><div><div class="tick-num">412%</div><div class="tick-txt">Marketing ROI</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">rocket_launch</span><div><div class="tick-num">2,430%</div><div class="tick-txt">Startup Growth</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">groups</span><div><div class="tick-num">55+</div><div class="tick-txt">Brands Empowered</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">smart_toy</span><div><div class="tick-num">20+</div><div class="tick-txt">AI Sessions Delivered</div></div></div>
+    <div class="tick-item"><span class="material-icons-round">public</span><div><div class="tick-num">3</div><div class="tick-txt">Countries Served</div></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="sec-label reveal">What I Do</div>
+    <h2 class="sec-title reveal d1">Bridging <em>vision</em> with execution</h2>
+    <div class="services-grid reveal d2">
+      <div class="svc-card"><div class="svc-num">01</div><div class="svc-icon"><span class="material-icons-round">psychology</span></div><div class="svc-title">AI Strategy &amp; Consulting</div><p class="svc-desc">Helping businesses integrate AI into real-world workflows — from automation pipelines to intelligent marketing systems. Workshops, keynotes, and hands-on implementation.</p></div>
+      <div class="svc-card"><div class="svc-num">02</div><div class="svc-icon"><span class="material-icons-round">trending_up</span></div><div class="svc-title">Digital Growth &amp; Brand Strategy</div><p class="svc-desc">Full-funnel growth strategies combining brand positioning, performance marketing, social media, and content that drives measurable business outcomes for global clients.</p></div>
+      <div class="svc-card"><div class="svc-num">03</div><div class="svc-icon"><span class="material-icons-round">code</span></div><div class="svc-title">Full-Stack Development</div><p class="svc-desc">End-to-end software solutions using React, Node.js, and modern cloud infrastructure. From MVPs to scalable enterprise platforms with clean UX architecture.</p></div>
+      <div class="svc-card"><div class="svc-num">04</div><div class="svc-icon"><span class="material-icons-round">transform</span></div><div class="svc-title">Digital Transformation</div><p class="svc-desc">Guiding organizations through technology-led transformation — process automation, data-driven decision making, and digital capabilities that scale with ambition.</p></div>
+      <div class="svc-card"><div class="svc-num">05</div><div class="svc-icon"><span class="material-icons-round">brush</span></div><div class="svc-title">UI/UX &amp; Creative Direction</div><p class="svc-desc">User-centric design systems and digital experiences that are visually compelling and conversion-optimized. Design thinking applied from concept to launch.</p></div>
+      <div class="svc-card"><div class="svc-num">06</div><div class="svc-icon"><span class="material-icons-round">bolt</span></div><div class="svc-title">Marketing Automation</div><p class="svc-desc">Building intelligent marketing engines — email workflows, CRM integrations, analytics dashboards, and automated campaign systems that run 24/7.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREPRENEUR -->
+<section class="entrepreneur" id="entrepreneur">
+  <div class="section-inner">
+    <div class="sec-label reveal">Founder &amp; Entrepreneur</div>
+    <h2 class="sec-title reveal d1">More than a <em>technologist</em></h2>
+    <div class="ent-grid">
+      <div class="ent-photos reveal-left">
+        <div class="ent-photo-main">
+            <img src="Images/Screenshot 2026-03-25 at 00.48.59.png">
+          <div class="photo-overlay"><div class="overlay-tag">▶ AI Creation Speaker Session · Colombo</div></div>
+        </div>
+        <div class="ent-photo-sub"> <img src="Images/Screenshot 2026-03-25 at 00.50.47.png"></div>
+        <div class="ent-brand-card">
+          <span class="material-icons-round" style="font-size:28px;color:var(--purple-bright)">storefront</span>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--accent)">Paralox</div>
+          <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)">Media Pvt Ltd · Est. 2025</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="founder-badge"><span class="material-icons-round">emoji_events</span>Founder · Paralox Media</div>
+        <h3 class="ent-title">Leading the AI-powered <em>digital frontier</em></h3>
+        <p class="ent-desc">Beyond code and campaigns — I think like an entrepreneur. Paralox Media was born from a conviction that businesses deserve AI-native strategies, not legacy thinking with a new logo. We build brands, systems, and teams that grow intelligently.</p>
+        <div class="ent-pillars">
+          <div class="ent-pillar"><span class="material-icons-round">hub</span><div><div class="ent-pillar-title">Agency Leadership</div><div class="ent-pillar-desc">Cross-functional teams of designers, developers, and marketers delivering high-impact digital experiences.</div></div></div>
+          <div class="ent-pillar"><span class="material-icons-round">smart_toy</span><div><div class="ent-pillar-title">AI-First Business Building</div><div class="ent-pillar-desc">Integrating AI into every layer of business — so teams achieve 10× output with the same resources.</div></div></div>
+          <div class="ent-pillar"><span class="material-icons-round">diversity_3</span><div><div class="ent-pillar-title">Community &amp; Mentorship</div><div class="ent-pillar-desc">Speaking, coaching, and empowering the next generation of tech entrepreneurs across Sri Lanka and beyond.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <div class="exp-top">
+      <div>
+        <div class="sec-label reveal">Career Journey</div>
+        <h2 class="sec-title reveal d1">Built from <em>the ground up</em></h2>
+      </div>
+      <div class="funny-box reveal d2">
+        <div class="funny-emoji">😅</div>
+        <p class="funny-text">"Places that trusted me with their WiFi password 🔑"</p>
+        <p class="funny-sub">aka companies I actually worked at and added real value to</p>
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-line"></div>
+      <div class="tl-item">
+        <div><div class="tl-dot"></div><div class="tl-date">May 2025<br>— Present</div></div>
+        <div><div class="tl-role">Founder &amp; Managing Director</div><div class="tl-co"><span class="material-icons-round">storefront</span>Paralox Media Pvt Ltd · Sri Lanka</div><ul class="tl-pts"><li>Founded and lead a digital marketing &amp; AI agency for local and global clients</li><li>Drive brand strategy, performance marketing, AI automation, and content campaigns</li><li>Oversee client relationships, team management, and campaign performance tracking</li></ul></div>
+      </div>
+      <div class="tl-item">
+        <div><div class="tl-dot"></div><div class="tl-date">Sep 2024<br>— May 2025</div></div>
+        <div><div class="tl-role">Web Developer (Part-Time)</div><div class="tl-co"><span class="material-icons-round">language</span>La Maison UAE · Dubai</div><ul class="tl-pts"><li>Developed and maintained brand websites supporting marketing campaigns</li><li>Optimised SEO, performance, and user engagement for improved digital visibility</li></ul></div>
+      </div>
+      <div class="tl-item">
+        <div><div class="tl-dot"></div><div class="tl-date">Jan 2024<br>— Mar 2025</div></div>
+        <div><div class="tl-role">Software Engineer</div><div class="tl-co"><span class="material-icons-round">computer</span>Third Space Global · UK (Remote)</div><ul class="tl-pts"><li>Built the AI Tutor Platform — CMS-based EdTech solution using React.js and MUI</li><li>Implemented KNAVS drag-and-drop no-code customisation framework</li><li>Optimised for WCAG accessibility, performance, and seamless API integration</li></ul></div>
+      </div>
+      <div class="tl-item">
+        <div><div class="tl-dot"></div><div class="tl-date">Aug 2022<br>— Jan 2024</div></div>
+        <div><div class="tl-role">Associate Software Engineer</div><div class="tl-co"><span class="material-icons-round">computer</span>Third Space Global · UK (Remote)</div><ul class="tl-pts"><li>Developed a global recruitment system with Node.js, React.js, MySQL, Prisma ORM</li><li>Built JWT-based role access control and real-time analytics dashboards</li><li>Integrated SendGrid for automated, personalised communication workflows</li></ul></div>
+      </div>
+      <div class="tl-item">
+        <div><div class="tl-dot"></div><div class="tl-date">Dec 2021<br>— Aug 2022</div></div>
+        <div><div class="tl-role">Intern Software Engineer</div><div class="tl-co"><span class="material-icons-round">computer</span>Third Space Global · UK (Remote)</div><ul class="tl-pts"><li>Built a responsive marketing website with React.js, HTML, CSS, Bootstrap</li><li>Created wireframes, prototypes, and interactive UI with Swiper.js animations</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands">
+  <div class="section-inner">
+    <h2 class="brands-title reveal">Brands &amp; industries <em>I've worked with</em></h2>
+    <div class="brands-grid reveal d1">
+      <div class="brand-chip"><span class="material-icons-round">computer</span><span class="brand-chip-name">EdTech</span><span class="brand-chip-count">TSG</span></div>
+      <div class="brand-chip"><span class="material-icons-round">real_estate_agent</span><span class="brand-chip-name">Real Estate</span><span class="brand-chip-count">La Maison</span></div>
+      <div class="brand-chip"><span class="material-icons-round">restaurant</span><span class="brand-chip-name">F&amp;B Brands</span><span class="brand-chip-count">5+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">store</span><span class="brand-chip-name">E-Commerce</span><span class="brand-chip-count">8+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">health_and_safety</span><span class="brand-chip-name">Healthcare</span><span class="brand-chip-count">3+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">school</span><span class="brand-chip-name">Education</span><span class="brand-chip-count">4+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">construction</span><span class="brand-chip-name">Construction</span><span class="brand-chip-count">2+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">campaign</span><span class="brand-chip-name">Marketing Agencies</span><span class="brand-chip-count">6+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">fitness_center</span><span class="brand-chip-name">Fitness</span><span class="brand-chip-count">4+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">smartphone</span><span class="brand-chip-name">Tech Startups</span><span class="brand-chip-count">10+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">local_shipping</span><span class="brand-chip-name">Logistics</span><span class="brand-chip-count">2+</span></div>
+      <div class="brand-chip"><span class="material-icons-round">attach_money</span><span class="brand-chip-name">Finance</span><span class="brand-chip-count">3+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-sec">
+  <div class="section-inner">
+    <div class="sec-label reveal">Capabilities</div>
+    <h2 class="sec-title reveal d1">The <em>toolkit</em></h2>
+<div class="skills-grid">
+
+   <div class="reveal d4">
+    <div class="skill-grp-title">
+      <span class="material-icons-round">smart_toy</span>AI &amp; Strategy
+    </div>
+    <div class="skill-tags">
+      <span class="skill-tag">AI Automation</span>
+      <span class="skill-tag">Prompt Engineering</span>
+      <span class="skill-tag">Generative AI</span>
+      <span class="skill-tag">AI Agents</span>
+      <span class="skill-tag">Chatbot Development</span>
+      <span class="skill-tag">LLM Integration</span>
+      <span class="skill-tag">RAG Systems</span>
+      <span class="skill-tag">Digital Transformation</span>
+      <span class="skill-tag">AI Consulting</span>
+    </div>
+  </div>
+
+  <!-- NEW SECTION -->
+  <div class="reveal d5">
+    <div class="skill-grp-title">
+      <span class="material-icons-round">groups</span>Management
+    </div>
+    <div class="skill-tags">
+      <span class="skill-tag">Team Leadership</span>
+      <span class="skill-tag">Project Management</span>
+      <span class="skill-tag">Client Handling</span>
+      <span class="skill-tag">Agile & Scrum</span>
+      <span class="skill-tag">Product Strategy</span>
+      <span class="skill-tag">Business Development</span>
+      <span class="skill-tag">Sales Strategy</span>
+      <span class="skill-tag">Operations Management</span>
+      <span class="skill-tag">Startup Scaling</span>
+    </div>
+  </div>
+  <div class="reveal d1">
+    <div class="skill-grp-title">
+      <span class="material-icons-round">web</span>Frontend
+    </div>
+    <div class="skill-tags">
+      <span class="skill-tag">React.js</span>
+      <span class="skill-tag">Next.js</span>
+      <span class="skill-tag">HTML/CSS</span>
+      <span class="skill-tag">Tailwind CSS</span>
+      <span class="skill-tag">Bootstrap</span>
+      <span class="skill-tag">MUI</span>
+      <span class="skill-tag">Responsive Design</span>
+      <span class="skill-tag">UI/UX Design</span>
+      <span class="skill-tag">Figma</span>
+    </div>
+  </div>
+
+  <div class="reveal d2">
+    <div class="skill-grp-title">
+      <span class="material-icons-round">storage</span>Backend &amp; Data
+    </div>
+    <div class="skill-tags">
+      <span class="skill-tag">Node.js</span>
+      <span class="skill-tag">Express.js</span>
+      <span class="skill-tag">Laravel</span>
+      <span class="skill-tag">PHP</span>
+      <span class="skill-tag">MySQL</span>
+      <span class="skill-tag">MongoDB</span>
+      <span class="skill-tag">Prisma ORM</span>
+      <span class="skill-tag">REST APIs</span>
+      <span class="skill-tag">GraphQL</span>
+      <span class="skill-tag">JWT Auth</span>
+    </div>
+  </div>
+
+  <div class="reveal d3">
+    <div class="skill-grp-title">
+      <span class="material-icons-round">campaign</span>Marketing
+    </div>
+    <div class="skill-tags">
+      <span class="skill-tag">Brand Strategy</span>
+      <span class="skill-tag">Social Media Marketing</span>
+      <span class="skill-tag">SEO</span>
+      <span class="skill-tag">Google Ads</span>
+      <span class="skill-tag">Meta Ads</span>
+      <span class="skill-tag">Performance Marketing</span>
+      <span class="skill-tag">Content Strategy</span>
+      <span class="skill-tag">Copywriting</span>
+      <span class="skill-tag">Analytics (GA4)</span>
+    </div>
+  </div>
+
+ 
+
+</div>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section class="speaking" id="speaking">
+  <div class="section-inner">
+    <div class="sec-label reveal">On Stage</div>
+    <h2 class="sec-title reveal d1">AI Creation <em>Speaker &amp; Consultant</em></h2>
+    <div class="speaking-inner">
+      <div class="speak-card reveal-left">
+        <p class="speak-q">"I help businesses see AI not as a threat — but as their most powerful competitive advantage."</p>
+        <div class="speak-topics">
+          <span class="speak-topic">AI &amp; Business</span>
+          <span class="speak-topic">Prompt Engineering</span>
+          <span class="speak-topic">Digital Future</span>
+          <span class="speak-topic">Automation</span>
+          <span class="speak-topic">Growth Systems</span>
+        </div>
+        <div class="speak-stats-row">
+          <div><div class="speak-snum">20+</div><div class="speak-slabel">Sessions Delivered</div></div>
+          <div><div class="speak-snum">500+</div><div class="speak-slabel">People Reached</div></div>
+          <div><div class="speak-snum">3</div><div class="speak-slabel">Countries</div></div>
+        </div>
+      </div>
+      <div class="speak-list reveal-right">
+        <div class="speak-item"><span class="material-icons-round">record_voice_over</span><div><div class="speak-item-title">Keynote Speaking</div><div class="speak-item-desc">High-energy keynotes on AI's impact on industries and businesses — with live demos that inspire action.</div></div></div>
+        <div class="speak-item"><span class="material-icons-round">groups</span><div><div class="speak-item-title">Workshops &amp; Masterclasses</div><div class="speak-item-desc">Hands-on sessions covering prompt engineering, AI tool integration, and building AI-powered workflows.</div></div></div>
+        <div class="speak-item"><span class="material-icons-round">lightbulb</span><div><div class="speak-item-title">Corporate Consulting</div><div class="speak-item-desc">Tailored strategy sessions helping leadership teams build roadmaps for digital transformation and AI adoption.</div></div></div>
+        <a href="https://wa.me/94775691090?text=Hi%20Abubakker!%20I'd%20like%20to%20book%20a%20speaking%20session." class="btn-wa" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:8px;display:inline-flex">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book a Session
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-orb"></div>
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <div class="sec-label">Let's Connect</div>
+        <h2 class="contact-tagline">Ready to build<br>something <em>remarkable?</em></h2>
+        <p class="contact-sub">Whether you're looking to transform your brand, build AI-powered systems, find your next speaker, or scale your digital presence — I'm one tap away.</p>
+        <div class="contact-items">
+          <a href="https://wa.me/94775691090" class="c-item" target="_blank" rel="noopener">
+            <div class="c-icon" style="background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.25)"><span class="material-icons-round" style="color:#25d366">chat</span></div>
+            <div><div class="c-lbl">WhatsApp</div><div class="c-val">+94 775 691 090</div></div>
+          </a>
+          <a href="mailto:abubakkerbagdadi98@gmail.com" class="c-item">
+            <div class="c-icon"><span class="material-icons-round">email</span></div>
+            <div><div class="c-lbl">Email</div><div class="c-val">abubakkerbagdadi98@gmail.com</div></div>
+          </a>
+          <div class="c-item">
+            <div class="c-icon"><span class="material-icons-round">location_on</span></div>
+            <div><div class="c-lbl">Based In</div><div class="c-val">Colombo 08, Sri Lanka · Available Globally</div></div>
+          </div>
+          <a href="https://www.linkedin.com/in/baga98/" class="c-item" target="_blank" rel="noopener">
+            <div class="c-icon" style="background:rgba(10,102,194,.1);border-color:rgba(10,102,194,.2)"><span class="material-icons-round" style="color:#0a66c2">link</span></div>
+            <div><div class="c-lbl">LinkedIn</div><div class="c-val">Abubakker Bakthathi</div></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- FORM — uses mailto action so inquiries go to email -->
+      <div class="reveal-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="fg"><label class="fl">Your Name</label><input type="text" class="fi" name="name" placeholder="John Smith" required/></div>
+            <div class="fg"><label class="fl">Email Address</label><input type="email" class="fi" name="email" placeholder="john@company.com" required/></div>
+          </div>
+          <div class="fg"><label class="fl">Phone / WhatsApp</label><input type="tel" class="fi" name="phone" placeholder="+1 234 567 8900"/></div>
+          <div class="fg"><label class="fl">I'm interested in</label><input type="text" class="fi" name="subject" placeholder="AI Consulting · Brand Strategy · Development · Speaking" required/></div>
+          <div class="fg"><label class="fl">Tell me more</label><textarea class="fta" name="message" placeholder="Share your vision, challenge, or project..." required></textarea></div>
+          <div class="form-cta-row">
+            <button type="submit" class="f-submit">
+              <span class="material-icons-round" style="font-size:16px;vertical-align:middle;margin-right:6px">send</span>
+              Send Message
+            </button>
+            <a href="https://wa.me/94775691090?text=Hi%20Abubakker!%20I'd%20like%20to%20inquire%20about%20your%20services." class="f-wa" target="_blank" rel="noopener">
+              <span class="material-icons-round">chat</span>
+              Chat on WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Abubakker Bakthathi</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#entrepreneur">Founder</a>
+    <a href="#experience">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Abubakker Bakthathi</div>
+</footer>
+
+<script>
+/* ──── CURSOR (desktop) ──── */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+if(cur){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  (function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cur.style.left=mx+'px';cur.style.top=my+'px';ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim)})();
+  document.querySelectorAll('a,button,.svc-card,.skill-tag,.role-pill,.brand-chip,.speak-item,.ent-pillar,.c-item,.theme-btn,.svc-icon').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.classList.add('hov');ring.classList.add('hov')});
+    el.addEventListener('mouseleave',()=>{cur.classList.remove('hov');ring.classList.remove('hov')});
+  });
+}
+
+/* ──── THEME TOGGLE ──── */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const l=t==='light';
+  ['themeLbl','mobileLbl'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=l?'Light Mode':'Dark Mode'});
+  localStorage.setItem('ab-theme',t);
+}
+// Start on light
+applyTheme(localStorage.getItem('ab-theme')||'light');
+
+['themeTgl','mobileTgl'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('click',()=>{
+    const cur=document.documentElement.getAttribute('data-theme');
+    applyTheme(cur==='light'?'dark':'light');
+  });
+});
+
+/* ──── HAMBURGER ──── */
+const ham=document.getElementById('hamburger'),mob=document.getElementById('mobileNav');
+function closeMobileNav(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow=''}
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');mob.classList.toggle('open');
+  document.body.style.overflow=mob.classList.contains('open')?'hidden':'';
+});
+
+/* ──── SCROLL REVEAL ──── */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+/* ──── NAV SCROLL ──── */
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  nav.style.boxShadow=window.scrollY>40?'0 4px 24px rgba(0,0,0,.08)':'none';
+},{passive:true});
+
+/* ──── ROLE PILLS ──── */
+document.querySelectorAll('.role-pill').forEach(p=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('.role-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+
+/* ──── CONTACT FORM ──── */
+/* Opens mailto with all form data pre-filled → email lands in your inbox */
+const form=document.getElementById('contactForm');
+const toast=document.getElementById('toast');
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const fd=new FormData(form);
+  const name=fd.get('name')||'';
+  const email=fd.get('email')||'';
+  const phone=fd.get('phone')||'Not provided';
+  const subject=fd.get('subject')||'Portfolio Inquiry';
+  const message=fd.get('message')||'';
+
+  const body=`Hello Abubakker,
+
+My name is ${name} and I found you through your portfolio website.
+
+📧 My Email: ${email}
+📱 My Phone/WhatsApp: ${phone}
+
+I'm interested in: ${subject}
+
+Message:
+${message}
+
+Looking forward to hearing from you!
+${name}`;
+
+  const mailtoLink=`mailto:abubakkerbagdadi98@gmail.com?subject=Portfolio Inquiry: ${encodeURIComponent(subject)} — from ${encodeURIComponent(name)}&body=${encodeURIComponent(body)}`;
+
+  window.location.href=mailtoLink;
+
+  // Also show success toast
+  setTimeout(()=>{
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),4000);
+  },500);
+
+  form.reset();
+});
+
+/* ──── COUNTER ANIMATION ──── */
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const text=el.textContent;
+    const num=parseFloat(text.replace(/[^0-9.]/g,''));
+    if(isNaN(num))return;
+    const suffix=text.replace(/[0-9.]/g,'');
+    let start=0;const duration=1400;const step=16;
+    const increment=num/(duration/step);
+    const timer=setInterval(()=>{
+      start+=increment;
+      if(start>=num){start=num;clearInterval(timer)}
+      el.textContent=(Number.isInteger(num)?Math.round(start):start.toFixed(1))+suffix;
+    },step);
+  });
+}
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){animateCounters();counterObs.disconnect()}});
+},{threshold:.3});
+const statsEl=document.querySelector('.hero-stats');
+if(statsEl) counterObs.observe(statsEl);
+
+/* ──── SMOOTH scroll for mobile ──── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
